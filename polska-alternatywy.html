@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polskie Alternatywy – Church Management Software</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #15181f;
+    --card: #1c2030;
+    --border: #2a2f3d;
+    --accent: #6c8fff;
+    --accent2: #ff8c5a;
+    --accent3: #5effd8;
+    --warn: #ffcf5a;
+    --red: #ff6b6b;
+    --green: #5effa0;
+    --text: #e8eaf0;
+    --muted: #7a8098;
+    --heading-font: 'Fraunces', serif;
+    --body-font: 'DM Sans', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  .page-nav {
+    padding: 16px 60px 0;
+    font-size: 12px; color: var(--muted);
+    display: flex; justify-content: flex-start; gap: 16px;
+  }
+  .page-nav a {
+    color: var(--accent); text-decoration: none;
+    font-weight: 500;
+    padding: 6px 14px;
+    border: 1px solid rgba(108,143,255,0.3);
+    border-radius: 100px;
+    transition: background 0.2s;
+  }
+  .page-nav a:hover { background: rgba(108,143,255,0.1); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 70px 60px 60px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -60px;
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(255,140,90,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,140,90,0.12);
+    border: 1px solid rgba(255,140,90,0.3);
+    color: var(--accent2);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before { content: '🇵🇱'; font-size: 14px; }
+
+  .hero h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(36px, 4.5vw, 58px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 780px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { font-style: italic; font-weight: 300; color: var(--accent2); }
+
+  .hero-sub {
+    margin-top: 22px;
+    font-size: 17px; color: var(--muted);
+    max-width: 560px; font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  /* VERDICT BANNER */
+  .verdict-banner {
+    margin: 0 60px;
+    background: linear-gradient(135deg, rgba(255,207,90,0.1) 0%, rgba(255,107,107,0.06) 100%);
+    border: 1px solid rgba(255,207,90,0.3);
+    border-radius: 16px;
+    padding: 28px 32px;
+    display: flex; gap: 18px; align-items: flex-start;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .verdict-icon { font-size: 36px; flex-shrink: 0; }
+  .verdict-title {
+    font-family: var(--heading-font);
+    font-size: 20px; font-weight: 600;
+    color: var(--warn); margin-bottom: 8px;
+  }
+  .verdict-text { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 680px; }
+
+  /* SECTION */
+  .section {
+    padding: 64px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent2); font-weight: 600; margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: var(--heading-font);
+    font-size: clamp(24px, 2.8vw, 34px);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 36px;
+    max-width: 600px;
+  }
+
+  /* PRODUCT CARDS */
+  .products { display: flex; flex-direction: column; gap: 20px; max-width: 960px; }
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 32px;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .product-card:hover { border-color: var(--accent2); transform: translateX(4px); }
+  .product-card.featured { border-color: rgba(255,140,90,0.4); }
+
+  .product-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .product-name {
+    font-family: var(--heading-font);
+    font-size: 22px; font-weight: 600;
+  }
+  .product-sub {
+    font-size: 13px; color: var(--muted); margin-top: 2px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 100px;
+  }
+  .tag-local { background: rgba(94,255,160,0.12); color: var(--green); border: 1px solid rgba(94,255,160,0.25); }
+  .tag-desktop { background: rgba(255,207,90,0.1); color: var(--warn); border: 1px solid rgba(255,207,90,0.25); }
+  .tag-foreign { background: rgba(108,143,255,0.1); color: var(--accent); border: 1px solid rgba(108,143,255,0.25); }
+  .tag-opensource { background: rgba(94,255,216,0.1); color: var(--accent3); border: 1px solid rgba(94,255,216,0.25); }
+
+  .product-desc {
+    font-size: 14px; color: var(--muted); line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+  }
+  .feat {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text);
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .feat .check { color: var(--green); font-size: 14px; }
+  .feat .cross { color: var(--red); font-size: 14px; }
+  .feat .semi { color: var(--warn); font-size: 14px; }
+
+  .product-footer {
+    margin-top: 18px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .product-url {
+    font-size: 12px; color: var(--accent); opacity: 0.8;
+    font-family: monospace;
+  }
+
+  /* COMPARISON TABLE */
+  .cmp-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse;
+    min-width: 600px;
+  }
+  thead th {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+  }
+  thead th:first-child { width: 220px; }
+  tbody tr:hover td { background: rgba(255,255,255,0.02); }
+  tbody td {
+    padding: 13px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(42,47,61,0.6);
+    vertical-align: middle;
+  }
+  tbody td:first-child { color: var(--muted); font-weight: 500; }
+  .cmp-yes { color: var(--green); font-size: 16px; }
+  .cmp-no { color: var(--red); font-size: 16px; }
+  .cmp-partial { color: var(--warn); font-size: 16px; }
+
+  /* OPPORTUNITY BOX */
+  .opportunity {
+    background: linear-gradient(135deg, rgba(108,143,255,0.08) 0%, rgba(94,255,216,0.05) 100%);
+    border: 1px solid rgba(108,143,255,0.25);
+    border-radius: 18px;
+    padding: 36px 40px;
+    max-width: 900px;
+  }
+  .opportunity h3 {
+    font-family: var(--heading-font);
+    font-size: 24px; font-weight: 600; margin-bottom: 16px;
+    color: var(--accent);
+  }
+  .opp-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .opp-list li {
+    display: flex; gap: 12px; align-items: flex-start;
+    font-size: 14px; color: var(--text); line-height: 1.6;
+  }
+  .opp-bullet {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(108,143,255,0.15);
+    border: 1px solid rgba(108,143,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--accent);
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* FOOTER */
+  .footer-bar {
+    padding: 32px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bar .logo-text {
+    font-family: var(--heading-font);
+    font-size: 18px; font-weight: 600; color: var(--text);
+  }
+  .footer-bar .url { font-size: 13px; color: var(--muted); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,140,90,0.1);
+    border: 1px solid rgba(255,140,90,0.25);
+    color: var(--accent2);
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+    padding: 5px 12px; border-radius: 100px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-nav">
+  <a href="planning-center-overview.html">← Planning Center – Przegląd</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Research rynkowy · Strona 2 z 2</div>
+  <h1>Czy mamy<br><em>polskie odpowiedniki?</em></h1>
+  <p class="hero-sub">Analiza dostępnych w Polsce rozwiązań do zarządzania społecznością kościelną i porównanie z możliwościami Planning Center.</p>
+</section>
+
+<!-- VERDICT -->
+<div class="verdict-banner">
+  <div class="verdict-icon">⚠️</div>
+  <div>
+    <div class="verdict-title">Wniosek: Brak pełnego odpowiednika</div>
+    <div class="verdict-text">Na polskim rynku nie istnieje produkt oferujący tak szeroką, zintegrowaną platformę jak Planning Center. Polskie rozwiązania koncentrują się głównie na administracji kancelaryjnej i ewidencji sakramentów (dla Kościoła Katolickiego), pomijając planowanie nabożeństw, zarządzanie wolontariuszami, zbiórkę online czy aplikację mobilną dla wiernych. Zachodnie systemy (Planning Center, ChurchDesk) dostępne są w Polsce, ale w języku angielskim i dostosowane do realiów zachodnioeuropejskich.</div>
+  </div>
+</div>
+
+<!-- POLSKIE PRODUKTY -->
+<section class="section">
+  <div class="section-label">Polskie produkty</div>
+  <div class="section-title">Co faktycznie istnieje na rynku polskim</div>
+  <div class="products">
+
+    <!-- Parafia Ewid / Ecclesia Software -->
+    <div class="product-card featured">
+      <div class="product-header">
+        <div>
+          <div class="product-name">Parafia Ewid 4 · Ecclesia Software</div>
+          <div class="product-sub">Ecclesia Software Polska s.c. · Rzeszów · od ok. 2000 r.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="tag tag-local">🇵🇱 Polskie</span>
+          <span class="tag tag-desktop">Desktop</span>
+        </div>
+      </div>
+      <p class="product-desc">
+        Najbardziej popularne polskie oprogramowanie kościelne. Skoncentrowane na obsłudze kancelarii parafialnej: ewidencja parafian, księgi sakramentów (chrzty, I Komunia, bierzmowanie, śluby, pogrzeby), wizytacje duszpasterskie, zarządzanie intencjami mszalnymi. Działa lokalnie (na komputerze, bez chmury). Użytkowane przez ponad 1000 jednostek Kościoła Katolickiego w Polsce i zagranicą. Osobny moduł <em>Parafia Finanse</em> do ksiąg finansowych.
+      </p>
+      <div class="feature-grid">
+        <div class="feat"><span class="check">✓</span> Ewidencja wiernych</div>
+        <div class="feat"><span class="check">✓</span> Księgi sakramentów</div>
+        <div class="feat"><span class="check">✓</span> Kancelaria parafialna</div>
+        <div class="feat"><span class="check">✓</span> Inwentaryzacja cmentarzy</div>
+        <div class="feat"><span class="check">✓</span> Zarządzanie finansami parafii</div>
+        <div class="feat"><span class="semi">~</span> Raporty i statystyki</div>
+        <div class="feat"><span class="cross">✗</span> Planowanie nabożeństw</div>
+        <div class="feat"><span class="cross">✗</span> Zarządzanie wolontariuszami</div>
+        <div class="feat"><span class="cross">✗</span> Aplikacja mobilna wiernych</div>
+        <div class="feat"><span class="cross">✗</span> Zbiórka online / darowizny</div>
+        <div class="feat"><span class="cross">✗</span> Chat / grupy wspólnotowe</div>
+        <div class="feat"><span class="cross">✗</span> Dostęp z chmury (SaaS)</div>
+      </div>
+      <div class="product-footer">
+        <span class="product-url">ecclesiasoftware.com</span>
+      </div>
+    </div>
+
+    <!-- FARA -->
+    <div class="product-card">
+      <div class="product-header">
+        <div>
+          <div class="product-name">FARA – Aplikacje dla parafii</div>
+          <div class="product-sub">Studio AGGA · Polska · wieloletnia historia na rynku</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="tag tag-local">🇵🇱 Polskie</span>
+          <span class="tag tag-desktop">Desktop / Web</span>
+        </div>
+      </div>
+      <p class="product-desc">
+        Oprogramowanie do ewidencji parafii i administrowania cmentarzem. Długoletnia obecność na rynku — wielu proboszczów korzysta z niego od ponad 20 lat. Specjalizuje się w kartotekach parafialnych i zarządzaniu cmentarzami. Uzupełniające narzędzie dla kancelarii, bez funkcji zarządzania nabożeństwami czy wspólnotą.
+      </p>
+      <div class="feature-grid">
+        <div class="feat"><span class="check">✓</span> Ewidencja parafian</div>
+        <div class="feat"><span class="check">✓</span> Zarządzanie cmentarzem</div>
+        <div class="feat"><span class="check">✓</span> Praca kancelaryjna</div>
+        <div class="feat"><span class="cross">✗</span> Planowanie nabożeństw</div>
+        <div class="feat"><span class="cross">✗</span> Aplikacja mobilna</div>
+        <div class="feat"><span class="cross">✗</span> Darowizny online</div>
+      </div>
+      <div class="product-footer">
+        <span class="product-url">fara.pl</span>
+      </div>
+    </div>
+
+    <!-- ChurchDesk -->
+    <div class="product-card">
+      <div class="product-header">
+        <div>
+          <div class="product-name">ChurchDesk</div>
+          <div class="product-sub">Duńska firma · dostępna w Polsce · SaaS</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="tag tag-foreign">🌍 Zagraniczne</span>
+        </div>
+      </div>
+      <p class="product-desc">
+        Platforma SaaS do zarządzania kościołem popularna w Skandynawii i Europie Zachodniej. Najbliższy funkcjonalnie europejski odpowiednik Planning Center — obejmuje zarządzanie wiernych, planowanie wydarzeń, komunikację, formularze i wolontariuszy. Interfejs głównie w języku angielskim, brak pełnej lokalizacji polskiej.
+      </p>
+      <div class="feature-grid">
+        <div class="feat"><span class="check">✓</span> Baza wiernych (CRM)</div>
+        <div class="feat"><span class="check">✓</span> Zarządzanie wolontariuszami</div>
+        <div class="feat"><span class="check">✓</span> Planowanie wydarzeń</div>
+        <div class="feat"><span class="check">✓</span> Komunikacja z wiernymi</div>
+        <div class="feat"><span class="semi">~</span> Darowizny (wybrane rynki)</div>
+        <div class="feat"><span class="cross">✗</span> Planowanie nabożeństw</div>
+        <div class="feat"><span class="cross">✗</span> Polskie realia kościelne</div>
+      </div>
+      <div class="product-footer">
+        <span class="product-url">churchdesk.com</span>
+      </div>
+    </div>
+
+    <!-- ChurchCRM (open source) -->
+    <div class="product-card">
+      <div class="product-header">
+        <div>
+          <div class="product-name">ChurchCRM</div>
+          <div class="product-sub">Open Source · dostępny globalnie · hosting własny</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="tag tag-opensource">Open Source</span>
+          <span class="tag tag-foreign">🌍 Zagraniczne</span>
+        </div>
+      </div>
+      <p class="product-desc">
+        Darmowe, otwartoźródłowe oprogramowanie do zarządzania społecznością parafialną. Wymaga własnego hostingu i konfiguracji technicznej. Pokrywa podstawowe potrzeby: baza wiernych, grupy, szkoła niedzielna, darowizny. Dystrybuowany przez polskich dostawców hostingu (np. Servizza). Brak polskiej lokalizacji, słabe wsparcie.
+      </p>
+      <div class="feature-grid">
+        <div class="feat"><span class="check">✓</span> Baza wiernych (darmowa)</div>
+        <div class="feat"><span class="check">✓</span> Zarządzanie grupami</div>
+        <div class="feat"><span class="semi">~</span> Darowizny (podstawowe)</div>
+        <div class="feat"><span class="cross">✗</span> Aplikacja mobilna</div>
+        <div class="feat"><span class="cross">✗</span> Wsparcie techniczne PL</div>
+      </div>
+      <div class="product-footer">
+        <span class="product-url">churchcrm.io</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TABELA PORÓWNAWCZA -->
+<section class="section">
+  <div class="section-label">Tabela porównawcza</div>
+  <div class="section-title">Planning Center vs. Polskie rozwiązania</div>
+  <div class="cmp-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Funkcja</th>
+          <th>Planning Center</th>
+          <th>Parafia Ewid</th>
+          <th>FARA</th>
+          <th>ChurchDesk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Baza danych wiernych</td>
+          <td><span class="cmp-yes">✓</span> Bezpłatna</td>
+          <td><span class="cmp-yes">✓</span></td>
+          <td><span class="cmp-yes">✓</span></td>
+          <td><span class="cmp-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Planowanie nabożeństw</td>
+          <td><span class="cmp-yes">✓</span> Pełne</td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-no">✗</span></td>
+        </tr>
+        <tr>
+          <td>Zarządzanie wolontariuszami</td>
+          <td><span class="cmp-yes">✓</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Zbiórka / darowizny online</td>
+          <td><span class="cmp-yes">✓</span> Niskie opłaty</td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-partial">~</span></td>
+        </tr>
+        <tr>
+          <td>Aplikacja mobilna wiernych</td>
+          <td><span class="cmp-yes">✓</span> Church Center</td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-partial">~</span></td>
+        </tr>
+        <tr>
+          <td>Rejestracja dzieci (Check-In)</td>
+          <td><span class="cmp-yes">✓</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-partial">~</span></td>
+        </tr>
+        <tr>
+          <td>Grupy / chat wspólnotowy</td>
+          <td><span class="cmp-yes">✓</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Cyfrowe nuty i akordy</td>
+          <td><span class="cmp-yes">✓</span> Music Stand</td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-no">✗</span></td>
+        </tr>
+        <tr>
+          <td>Polskojęzyczny interfejs</td>
+          <td><span class="cmp-no">✗</span> Tylko angielski</td>
+          <td><span class="cmp-yes">✓</span> Pełna PL</td>
+          <td><span class="cmp-yes">✓</span> Pełna PL</td>
+          <td><span class="cmp-no">✗</span></td>
+        </tr>
+        <tr>
+          <td>Polskie realia (SAC, USC)</td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-yes">✓</span> Pełne</td>
+          <td><span class="cmp-yes">✓</span> Pełne</td>
+          <td><span class="cmp-no">✗</span></td>
+        </tr>
+        <tr>
+          <td>Model chmurowy (SaaS)</td>
+          <td><span class="cmp-yes">✓</span></td>
+          <td><span class="cmp-no">✗</span> Tylko lokalnie</td>
+          <td><span class="cmp-partial">~</span></td>
+          <td><span class="cmp-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Aktualizacje co tydzień</td>
+          <td><span class="cmp-yes">✓</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-no">✗</span></td>
+          <td><span class="cmp-partial">~</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SZANSA RYNKOWA -->
+<section class="section" style="border-bottom: none;">
+  <div class="section-label">Wniosek końcowy</div>
+  <div class="section-title">Luka rynkowa i szansa</div>
+  <div class="opportunity">
+    <h3>Polska scena potrzebuje nowoczesnego rozwiązania</h3>
+    <ul class="opp-list">
+      <li>
+        <div class="opp-bullet">1</div>
+        <div><strong>Kościoły protestanckie, ewangelikalne i niezależne</strong> w Polsce – rosnący sektor, który nie ma dopasowanego do swoich potrzeb polskojęzycznego oprogramowania. Parafia Ewid dedykowana jest strukturom KK i dokumentacji kanonicznej.</div>
+      </li>
+      <li>
+        <div class="opp-bullet">2</div>
+        <div><strong>Brak SaaS z kompletnym zestawem funkcji</strong> – żaden polski produkt nie oferuje jednocześnie: zarządzania bazą wiernych, planowania nabożeństw, wolontariuszy, darowizn online i aplikacji mobilnej w języku polskim.</div>
+      </li>
+      <li>
+        <div class="opp-bullet">3</div>
+        <div><strong>Planning Center można używać w Polsce</strong> – interfejs angielski, ale funkcjonalnie działa globalnie. Kościoły dynamiczne, nowoczesne zbory mogą korzystać z niego już teraz, szczególnie do planowania nabożeństw i zarządzania wolontariuszami.</div>
+      </li>
+      <li>
+        <div class="opp-bullet">4</div>
+        <div><strong>Szansa produktowa</strong> – lokalizacja Planning Center lub stworzenie polskiego odpowiednika łączącego rzetelność Parafia Ewid (dokumentacja kanoniczna) z nowoczesnością Planning Center (nabożeństwa, aplikacja mobilna, darowizny) stanowiłoby realną wartość rynkową.</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-bar">
+  <div>
+    <div class="logo-text">Research Rynkowy · Polska</div>
+    <div class="url">Analiza porównawcza · Kwiecień 2025</div>
+  </div>
+  <div class="badge">✦ Strona 2 z 2</div>
+</div>
+
+</body>
+</html>
